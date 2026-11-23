@@ -13,18 +13,23 @@ from .strtobool import strtobool
 
 _logger = logging.getLogger(__name__)
 
+# Module ``jsonlogger`` of package ``python-json-logger`` is deprecated since version
+# 3.1.0, keep it for backward compatibility
 try:
-    from pythonjsonlogger.json import JsonFormatter
+    # python-json-logger>=3.1.0
+    from pythonjsonlogger.json import JsonFormatter as _JsonFormatter
 except ImportError:
-    JsonFormatter = None  # noqa
-    _logger.debug("Cannot 'import pythonjsonlogger'.")
+    # python-json-logger<3.1.0
+    from pythonjsonlogger.jsonlogger import (
+        JsonFormatter as _JsonFormatter,
+    )
 
 
 def is_true(strval):
     return bool(strtobool(strval or "0".lower()))
 
 
-class OdooJsonFormatter(JsonFormatter):
+class OdooJsonFormatter(_JsonFormatter):
     def add_fields(self, log_record, record, message_dict):
         record.pid = os.getpid()
         record.dbname = getattr(threading.current_thread(), "dbname", "?")

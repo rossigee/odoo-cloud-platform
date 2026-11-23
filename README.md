@@ -159,7 +159,7 @@ some parameters such as the `ir_attachment.location` and migrate the existing
 attachments to the object storage.
 
 From `anthem`, it can be called like this:
-    `ctx.env['cloud.platform'].install()`
+    `ctx.env['cloud.platform'].check()`
 
 ### Startup checks
 
@@ -197,3 +197,14 @@ that explains its license.
 
 ----
 <!-- /!\ Non OCA Context : Set here the full description of your organization. -->
+
+# updating the template to create new branch XX.0
+
+To generate the new branch for the next version of odoo, please update the template with the OCA. 
+You can find the src template here https://github.com/OCA/oca-addons-repo-template.
+
+to update the template with the same answer :
+
+```
+copier update --trust -f --data odoo_version="XX.0"
+```

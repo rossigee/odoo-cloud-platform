@@ -18,5 +18,5 @@
     "external_dependencies": {
         "python": ["statsd"],
     },
-    "installable": False,
+    "installable": True,
 }
